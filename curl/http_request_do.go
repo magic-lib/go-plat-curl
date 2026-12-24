@@ -27,6 +27,10 @@ func (g *genRequest) requestDo(httpReq *http.Request, retResp *Response) (*Respo
 
 // requestDoBack 执行完以后的方法
 func (g *genRequest) requestDoBack(ctx context.Context, startTime time.Time, retResp *Response, err error) (*Response, error) {
+	if retResp == nil {
+		retResp = newResponse(g.getNewRequest())
+	}
+
 	retResp.setCostTime(startTime)
 
 	logStr := fmt.Sprintf("[comm-request http-request return]id:%s, error:%v", retResp.Id, err)
